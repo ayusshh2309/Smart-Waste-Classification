@@ -6,10 +6,13 @@ import gradio as gr
 from PIL import Image
 from tensorflow.keras.models import load_model
 
+# Project directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Model configuration
 MODEL_PATH = os.environ.get(
     "WASTE_MODEL_PATH",
-    "models/waste_classifier.keras"
+    os.path.join(BASE_DIR, "waste_classifier.keras")
 )
 
 IMG_SIZE = (224, 224)
@@ -26,10 +29,12 @@ CLASS_NAMES = [
 if not os.path.isfile(MODEL_PATH):
     raise FileNotFoundError(
         f"Model not found: {MODEL_PATH}. "
-        "Train the model using the notebook first."
+        "Please ensure waste_classifier.keras is available."
     )
 
 model = load_model(MODEL_PATH)
+
+print("Waste classification model loaded successfully!")
 
 # Prediction function
 def predict_waste(image):
