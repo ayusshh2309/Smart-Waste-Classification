@@ -1,0 +1,8 @@
+
+tensorflow
+kagglehub
+gradio
+scikit-learn
+matplotlib
+numpy
+Pillow
